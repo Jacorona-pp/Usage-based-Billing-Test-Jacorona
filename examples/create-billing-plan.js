@@ -17,7 +17,7 @@ const client = new paypal.core.PayPalHttpClient(environment());
 
 // Example: Create a Usage-Based Billing Plan
 async function createUsageBasedBillingPlan() {
-    console.log('🏗️  Creating PayPal Usage-Based Billing Plan...\n');
+    console.log('Creating PayPal Usage-Based Billing Plan...\n');
 
     const request = new paypal.orders.OrdersCreateRequest();
     request.prefer("return=representation");
@@ -64,22 +64,22 @@ async function createUsageBasedBillingPlan() {
 
     try {
         // Note: This is a placeholder - use PayPal's Billing Plans API
-        console.log('📋 Plan Configuration:');
+        console.log('Plan Configuration:');
         console.log(JSON.stringify(planData, null, 2));
-        console.log('\n✅ This is an example configuration.');
-        console.log('🔗 Use PayPal\'s REST API to create the actual billing plan:');
+        console.log('\nThis is an example configuration.');
+        console.log('Use PayPal\'s REST API to create the actual billing plan:');
         console.log('POST https://api.sandbox.paypal.com/v1/billing/plans');
-        console.log('\n📖 Full API documentation:');
+        console.log('\nFull API documentation:');
         console.log('https://developer.paypal.com/docs/api/subscriptions/v1/#plans_create');
         
     } catch (error) {
-        console.error('❌ Error creating billing plan:', error);
+        console.error('Error creating billing plan:', error);
     }
 }
 
 // Example: Create a Product (required for billing plans)
 async function createProduct() {
-    console.log('📦 Creating PayPal Product...\n');
+    console.log('Creating PayPal Product...\n');
     
     const productData = {
         "name": "Usage-Based Service",
@@ -88,18 +88,18 @@ async function createProduct() {
         "category": "SOFTWARE"
     };
     
-    console.log('📋 Product Configuration:');
+    console.log('Product Configuration:');
     console.log(JSON.stringify(productData, null, 2));
-    console.log('\n✅ This is an example configuration.');
-    console.log('🔗 Use PayPal\'s REST API to create the product:');
+    console.log('\nThis is an example configuration.');
+    console.log('Use PayPal\'s REST API to create the product:');
     console.log('POST https://api.sandbox.paypal.com/v1/catalogs/products');
-    console.log('\n📖 Full API documentation:');
+    console.log('\nFull API documentation:');
     console.log('https://developer.paypal.com/docs/api/catalog-products/v1/#products_create');
 }
 
 // Example: Create a Subscription
 async function createSubscription() {
-    console.log('💳 Creating PayPal Subscription...\n');
+    console.log('Creating PayPal Subscription...\n');
     
     const subscriptionData = {
         "plan_id": "P-5ML4271244454362WXNWU5NQ", // Replace with your plan ID
@@ -125,12 +125,12 @@ async function createSubscription() {
         }
     };
     
-    console.log('📋 Subscription Configuration:');
+    console.log('Subscription Configuration:');
     console.log(JSON.stringify(subscriptionData, null, 2));
-    console.log('\n✅ This is an example configuration.');
-    console.log('🔗 Use PayPal\'s REST API to create the subscription:');
+    console.log('\nThis is an example configuration.');
+    console.log('Use PayPal\'s REST API to create the subscription:');
     console.log('POST https://api.sandbox.paypal.com/v1/billing/subscriptions');
-    console.log('\n📖 Full API documentation:');
+    console.log('\nFull API documentation:');
     console.log('https://developer.paypal.com/docs/api/subscriptions/v1/#subscriptions_create');
 }
 
@@ -150,7 +150,7 @@ async function main() {
             await createSubscription();
             break;
         default:
-            console.log('🛠️  PayPal UBB Examples\n');
+            console.log('PayPal UBB Examples\n');
             console.log('Usage:');
             console.log('  node examples/create-billing-plan.js product       # Create product example');
             console.log('  node examples/create-billing-plan.js plan          # Create billing plan example');

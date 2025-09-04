@@ -16,16 +16,16 @@ NODE_ENV=development
 PAYPAL_ENVIRONMENT=sandbox`;
 
 async function setup() {
-    console.log('🚀 PayPal UBB Webhook Server Setup\n');
+    console.log('PayPal UBB Webhook Server Setup\n');
 
     // Check if .env exists
     const envPath = path.join(__dirname, '.env');
     if (!fs.existsSync(envPath)) {
-        console.log('📝 Creating .env file...');
+        console.log('Creating .env file...');
         fs.writeFileSync(envPath, envTemplate);
-        console.log('✅ .env file created! Please update it with your PayPal credentials.\n');
+        console.log('.env file created! Please update it with your PayPal credentials.\n');
     } else {
-        console.log('✅ .env file already exists\n');
+        console.log('.env file already exists\n');
     }
 
     // Check if dependencies are installed
@@ -33,14 +33,14 @@ async function setup() {
     const nodeModulesPath = path.join(__dirname, 'node_modules');
     
     if (!fs.existsSync(packageLockPath) || !fs.existsSync(nodeModulesPath)) {
-        console.log('📦 Installing dependencies...');
+        console.log('Installing dependencies...');
         console.log('Run: npm install\n');
     } else {
-        console.log('✅ Dependencies already installed\n');
+        console.log('Dependencies already installed\n');
     }
 
     // Setup instructions
-    console.log('📋 Next Steps:');
+    console.log('Next Steps:');
     console.log('1. Update .env file with your PayPal credentials');
     console.log('2. Run: npm install (if not done already)');
     console.log('3. Run: npm start');

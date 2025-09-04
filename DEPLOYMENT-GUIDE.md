@@ -1,14 +1,14 @@
-# 🚀 **Deployment Guide - Get HTTPS Domain for PayPal Webhooks**
+# Deployment Guide - Get HTTPS Domain for PayPal Webhooks
 
-## 🎯 **Goal: Get `https://yourdomain.com/paypal/webhook`**
+## Goal: Get `https://yourdomain.com/paypal/webhook`
 
-## 🌐 **Option 1: Render (Recommended - FREE)**
+## Option 1: Render (Recommended - FREE)
 
 ### **Why Render?**
-- ✅ **Free tier** available
-- ✅ **Automatic HTTPS** with SSL certificates
-- ✅ **Simple deployment** from GitHub
-- ✅ **No credit card** required for free tier
+- **Free tier** available
+- **Automatic HTTPS** with SSL certificates
+- **Simple deployment** from GitHub
+- **No credit card** required for free tier
 
 ### **Step-by-Step Setup:**
 
@@ -40,13 +40,13 @@
    https://your-app-name.onrender.com/paypal/webhook
    ```
 
-## 🚂 **Option 2: Railway ($5/month)**
+## Option 2: Railway ($5/month)
 
 ### **Why Railway?**
-- ✅ **Very cheap** at $5/month
-- ✅ **Automatic HTTPS**
-- ✅ **Simple deployment**
-- ✅ **Good performance**
+- **Very cheap** at $5/month
+- **Automatic HTTPS**
+- **Simple deployment**
+- **Good performance**
 
 ### **Setup:**
 1. Sign up at [railway.app](https://railway.app)
@@ -54,12 +54,12 @@
 3. Deploy automatically
 4. Get URL: `https://your-app-name.railway.app/paypal/webhook`
 
-## 🦅 **Option 3: Fly.io (FREE tier)**
+## Option 3: Fly.io (FREE tier)
 
 ### **Why Fly.io?**
-- ✅ **Free tier** (3 apps)
-- ✅ **Global deployment**
-- ✅ **Command-line deployment**
+- **Free tier** (3 apps)
+- **Global deployment**
+- **Command-line deployment**
 
 ### **Setup:**
 ```bash
@@ -76,12 +76,12 @@ fly deploy
 # Get URL: https://your-app-name.fly.dev/paypal/webhook
 ```
 
-## 🎪 **Option 4: Heroku ($7/month)**
+## Option 4: Heroku ($7/month)
 
 ### **Why Heroku?**
-- ✅ **Very simple** deployment
-- ✅ **Automatic HTTPS**
-- ✅ **Great documentation**
+- **Very simple** deployment
+- **Automatic HTTPS**
+- **Great documentation**
 
 ### **Setup:**
 ```bash
@@ -100,7 +100,7 @@ git push heroku main
 # Get URL: https://your-app-name.herokuapp.com/paypal/webhook
 ```
 
-## 🔧 **Prepare Your App for Deployment**
+## Prepare Your App for Deployment
 
 ### **1. Update package.json scripts:**
 ```json
@@ -127,47 +127,47 @@ npm start
 node webhook-simulator.js created
 ```
 
-## 📋 **Deployment Checklist**
+## Deployment Checklist
 
 ### **Before Deploying:**
-- ✅ App runs locally with `npm start`
-- ✅ Webhook simulator works
-- ✅ All dependencies in `package.json`
-- ✅ Environment variables documented
+- App runs locally with `npm start`
+- Webhook simulator works
+- All dependencies in `package.json`
+- Environment variables documented
 
 ### **After Deploying:**
-- ✅ App is accessible via HTTPS URL
-- ✅ Test endpoint works: `https://yourdomain.com/test`
-- ✅ Webhook endpoint accessible: `https://yourdomain.com/paypal/webhook`
-- ✅ Configure webhook URL in PayPal Developer Dashboard
+- App is accessible via HTTPS URL
+- Test endpoint works: `https://yourdomain.com/test`
+- Webhook endpoint accessible: `https://yourdomain.com/paypal/webhook`
+- Configure webhook URL in PayPal Developer Dashboard
 
-## 🎯 **Recommended Path:**
+## Recommended Path:
 
 ### **Phase 1: Local Development (Now)**
-- ✅ Use webhook simulator
-- ✅ Develop all webhook handlers
-- ✅ Test business logic
+- Use webhook simulator
+- Develop all webhook handlers
+- Test business logic
 
 ### **Phase 2: Deploy to Render (Free)**
-- 🔄 Get HTTPS domain
-- 🔄 Configure PayPal webhook URL
-- 🔄 Test with real PayPal events
+- Get HTTPS domain
+- Configure PayPal webhook URL
+- Test with real PayPal events
 
 ### **Phase 3: Production**
-- 🚀 Monitor webhook processing
-- 🚀 Scale if needed
-- 🚀 Add monitoring and logging
+- Monitor webhook processing
+- Scale if needed
+- Add monitoring and logging
 
-## 💰 **Cost Comparison:**
+## Cost Comparison:
 
 | Platform | Cost | HTTPS | Setup Difficulty |
 |----------|------|-------|------------------|
-| **Render** | **FREE** | ✅ | 🟢 Easy |
-| Railway | $5/month | ✅ | 🟢 Easy |
-| Fly.io | FREE (3 apps) | ✅ | 🟡 Medium |
-| Heroku | $7/month | ✅ | 🟢 Easy |
+| **Render** | **FREE** | Yes | Easy |
+| Railway | $5/month | Yes | Easy |
+| Fly.io | FREE (3 apps) | Yes | Medium |
+| Heroku | $7/month | Yes | Easy |
 
-## 🚀 **Quick Start with Render:**
+## Quick Start with Render:
 
 1. **Go to [render.com](https://render.com)**
 2. **Sign up with GitHub**
@@ -178,4 +178,4 @@ node webhook-simulator.js created
 
 ---
 
-**🎯 Recommendation: Start with Render (FREE) to get your HTTPS domain quickly!** 
+**Recommendation: Start with Render (FREE) to get your HTTPS domain quickly!** 

@@ -1,20 +1,20 @@
 #!/bin/bash
 
-echo "🧪 PayPal UBB Local Webhook Testing"
+echo "PayPal UBB Local Webhook Testing"
 echo "===================================="
 echo ""
 
 # Check if server is running
 if ! curl -s http://localhost:3000/test > /dev/null 2>&1; then
-    echo "❌ Server is not running!"
-    echo "🚀 Start your server first:"
+    echo "Server is not running!"
+    echo "Start your server first:"
     echo "   npm start"
     echo ""
     echo "Then run this script again."
     exit 1
 fi
 
-echo "✅ Server is running at http://localhost:3000"
+echo "Server is running at http://localhost:3000"
 echo ""
 
 # Install dependencies if needed
@@ -24,7 +24,7 @@ if [ ! -d "node_modules" ]; then
     echo ""
 fi
 
-echo "🎭 Testing PayPal Webhooks Locally (No external services needed!)"
+echo "Testing PayPal Webhooks Locally (No external services needed!)"
 echo ""
 echo "Choose a test option:"
 echo ""
@@ -56,18 +56,18 @@ case $choice in
         ;;
     2)
         echo ""
-        echo "🔄 Simulating complete subscription flow..."
+        echo "Simulating complete subscription flow..."
         echo "This will send: Created → Activated → Invoice Paid → Payment Failed"
         node webhook-simulator.js flow
         ;;
     3)
         echo ""
-        echo "🎪 Testing all webhook types..."
+        echo "Testing all webhook types..."
         node webhook-simulator.js all
         ;;
     4)
         echo ""
-        echo "🛠️  Custom test commands:"
+        echo "Custom test commands:"
         echo ""
         echo "Available commands:"
         echo "  node webhook-simulator.js created    # Subscription created"
@@ -88,5 +88,5 @@ case $choice in
 esac
 
 echo ""
-echo "✅ Done! Check your server logs to see how webhooks were processed."
-echo "💡 Your server logs will show detailed webhook processing information." 
+echo "Done! Check your server logs to see how webhooks were processed."
+echo "Your server logs will show detailed webhook processing information." 

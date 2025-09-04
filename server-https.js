@@ -127,59 +127,59 @@ function handleSubscriptionCreated(event) {
 }
 
 function handleSubscriptionActivated(event) {
-    console.log('✅ Subscription Activated:');
+    console.log('Subscription Activated:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     console.log(`Start Time: ${subscription.start_time}`);
 }
 
 function handleSubscriptionUpdated(event) {
-    console.log('🔄 Subscription Updated:');
+    console.log('Subscription Updated:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     console.log(`Status: ${subscription.status}`);
 }
 
 function handleSubscriptionExpired(event) {
-    console.log('⏰ Subscription Expired:');
+    console.log('Subscription Expired:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
 }
 
 function handleSubscriptionCancelled(event) {
-    console.log('❌ Subscription Cancelled:');
+    console.log('Subscription Cancelled:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     console.log(`Cancellation time: ${subscription.status_change_note}`);
 }
 
 function handleSubscriptionSuspended(event) {
-    console.log('⏸️  Subscription Suspended:');
+    console.log('Subscription Suspended:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
 }
 
 function handleSubscriptionPaymentFailed(event) {
-    console.log('💳 Subscription Payment Failed:');
+    console.log('Subscription Payment Failed:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
 }
 
 function handleSubscriptionReactivated(event) {
-    console.log('🔄 Subscription Reactivated:');
+    console.log('Subscription Reactivated:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
 }
 
 function handleInvoicePaid(event) {
-    console.log('💰 Invoice Paid:');
+    console.log('Invoice Paid:');
     const invoice = event.resource;
     console.log(`Invoice ID: ${invoice.id}`);
     console.log(`Amount: ${invoice.amount.currency_code} ${invoice.amount.value}`);
 }
 
 function handleInvoiceCancelled(event) {
-    console.log('📋 Invoice Cancelled:');
+    console.log('Invoice Cancelled:');
     const invoice = event.resource;
     console.log(`Invoice ID: ${invoice.id}`);
 }
@@ -212,8 +212,8 @@ function createSelfSignedCert() {
     const certPathFile = path.join(certPath, 'cert.pem');
     
     if (!fs.existsSync(keyPath) || !fs.existsSync(certPathFile)) {
-        console.log('🔐 Creating self-signed certificates for local HTTPS...');
-        console.log('⚠️  Note: Self-signed certificates will show browser warnings');
+        console.log('Creating self-signed certificates for local HTTPS...');
+        console.log('Note: Self-signed certificates will show browser warnings');
         console.log('   This is normal for local development');
         console.log('');
         
@@ -222,8 +222,8 @@ function createSelfSignedCert() {
         fs.writeFileSync(keyPath, '-- Self-signed key placeholder --');
         fs.writeFileSync(certPathFile, '-- Self-signed cert placeholder --');
         
-        console.log('📝 Created certificate placeholders');
-        console.log('💡 For real HTTPS, you need proper SSL certificates');
+        console.log('Created certificate placeholders');
+        console.log('For real HTTPS, you need proper SSL certificates');
         console.log('');
     }
     
@@ -234,9 +234,9 @@ function createSelfSignedCert() {
 function startServers() {
     // HTTP server (for local testing)
     app.listen(PORT, () => {
-        console.log(`🚀 HTTP Server running on http://localhost:${PORT}`);
-        console.log(`📡 Webhook endpoint: http://localhost:${PORT}/paypal/webhook`);
-        console.log(`🧪 Test endpoint: http://localhost:${PORT}/test`);
+        console.log(`HTTP Server running on http://localhost:${PORT}`);
+        console.log(`Webhook endpoint: http://localhost:${PORT}/paypal/webhook`);
+        console.log(`Test endpoint: http://localhost:${PORT}/test`);
     });
     
     // HTTPS server (for PayPal webhooks)
@@ -244,20 +244,20 @@ function startServers() {
         const certs = createSelfSignedCert();
         
         // Note: This will fail with placeholder certs, but shows the setup
-        console.log(`🔐 HTTPS Server would run on https://localhost:${HTTPS_PORT}`);
-        console.log(`📡 PayPal Webhook URL: https://localhost:${HTTPS_PORT}/paypal/webhook`);
+        console.log(`HTTPS Server would run on https://localhost:${HTTPS_PORT}`);
+        console.log(`PayPal Webhook URL: https://localhost:${HTTPS_PORT}/paypal/webhook`);
         console.log('');
-        console.log('⚠️  IMPORTANT: For PayPal webhooks, you need:');
+        console.log('IMPORTANT: For PayPal webhooks, you need:');
         console.log('   1. Real SSL certificates (not self-signed)');
         console.log('   2. A publicly accessible domain');
         console.log('   3. Or use the webhook simulator for local testing');
         console.log('');
-        console.log('✅ For now, use the webhook simulator:');
+        console.log('For now, use the webhook simulator:');
         console.log('   node webhook-simulator.js created');
         
     } catch (error) {
-        console.log('⚠️  HTTPS server not started (certificates needed)');
-        console.log('💡 Use webhook simulator for local testing instead');
+        console.log('HTTPS server not started (certificates needed)');
+        console.log('Use webhook simulator for local testing instead');
     }
 }
 

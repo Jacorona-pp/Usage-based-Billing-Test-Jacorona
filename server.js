@@ -132,7 +132,7 @@ function handleSubscriptionCreated(event) {
 }
 
 function handleSubscriptionActivated(event) {
-    console.log('✅ Subscription Activated:');
+    console.log('Subscription Activated:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     console.log(`Start Time: ${subscription.start_time}`);
@@ -141,7 +141,7 @@ function handleSubscriptionActivated(event) {
 }
 
 function handleSubscriptionUpdated(event) {
-    console.log('🔄 Subscription Updated:');
+    console.log('Subscription Updated:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     console.log(`Status: ${subscription.status}`);
@@ -150,7 +150,7 @@ function handleSubscriptionUpdated(event) {
 }
 
 function handleSubscriptionExpired(event) {
-    console.log('⏰ Subscription Expired:');
+    console.log('Subscription Expired:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     
@@ -158,7 +158,7 @@ function handleSubscriptionExpired(event) {
 }
 
 function handleSubscriptionCancelled(event) {
-    console.log('❌ Subscription Cancelled:');
+    console.log('Subscription Cancelled:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     console.log(`Cancellation time: ${subscription.status_change_note}`);
@@ -167,7 +167,7 @@ function handleSubscriptionCancelled(event) {
 }
 
 function handleSubscriptionSuspended(event) {
-    console.log('⏸️  Subscription Suspended:');
+    console.log('Subscription Suspended:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     
@@ -175,7 +175,7 @@ function handleSubscriptionSuspended(event) {
 }
 
 function handleSubscriptionPaymentFailed(event) {
-    console.log('💳 Subscription Payment Failed:');
+    console.log('Subscription Payment Failed:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     
@@ -184,7 +184,7 @@ function handleSubscriptionPaymentFailed(event) {
 }
 
 function handleSubscriptionReactivated(event) {
-    console.log('🔄 Subscription Reactivated:');
+    console.log('Subscription Reactivated:');
     const subscription = event.resource;
     console.log(`Subscription ID: ${subscription.id}`);
     
@@ -192,7 +192,7 @@ function handleSubscriptionReactivated(event) {
 }
 
 function handleInvoicePaid(event) {
-    console.log('💰 Invoice Paid:');
+    console.log('Invoice Paid:');
     const invoice = event.resource;
     console.log(`Invoice ID: ${invoice.id}`);
     console.log(`Amount: ${invoice.amount.currency_code} ${invoice.amount.value}`);
@@ -201,7 +201,7 @@ function handleInvoicePaid(event) {
 }
 
 function handleInvoiceCancelled(event) {
-    console.log('📋 Invoice Cancelled:');
+    console.log('Invoice Cancelled:');
     const invoice = event.resource;
     console.log(`Invoice ID: ${invoice.id}`);
     
@@ -224,8 +224,8 @@ app.use((error, req, res, next) => {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`🚀 PayPal UBB Webhook Server running on http://localhost:${PORT}`);
-    console.log(`📡 Webhook endpoint: http://localhost:${PORT}/paypal/webhook`);
-    console.log(`🧪 Test endpoint: http://localhost:${PORT}/test`);
+    console.log(`PayPal UBB Webhook Server running on http://localhost:${PORT}`);
+    console.log(`Webhook endpoint: http://localhost:${PORT}/paypal/webhook`);
+    console.log(`Test endpoint: http://localhost:${PORT}/test`);
     console.log('\nReady to receive PayPal webhooks!');
 }); 

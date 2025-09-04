@@ -1,14 +1,14 @@
-# 🏠 **Local PayPal Webhook Testing Guide**
+# Local PayPal Webhook Testing Guide
 
 **No ngrok or external services needed!** This guide shows you how to test PayPal Usage-based Billing webhooks completely locally on your machine.
 
-## 🚀 **Quick Start**
+## Quick Start
 
 1. **Make sure your server is running:**
    ```bash
    npm start
    ```
-   ✅ Server should be running at `http://localhost:3000`
+   Server should be running at `http://localhost:3000`
 
 2. **Test a single webhook event:**
    ```bash
@@ -20,7 +20,7 @@
    node webhook-simulator.js flow
    ```
 
-## 📋 **Available Commands**
+## Available Commands
 
 ### Individual Webhook Events
 ```bash
@@ -48,17 +48,17 @@ npm run test-all                     # All webhook types
 ./test-webhooks.sh                   # Interactive menu-driven testing
 ```
 
-## 🎭 **What Gets Tested**
+## What Gets Tested
 
 ### Subscription Events
-- ✅ `BILLING.SUBSCRIPTION.CREATED` - New subscription created
-- ✅ `BILLING.SUBSCRIPTION.ACTIVATED` - Subscription activated
-- 💳 `BILLING.SUBSCRIPTION.PAYMENT.FAILED` - Payment failed
-- 🔄 `BILLING.SUBSCRIPTION.RE-ACTIVATED` - Subscription reactivated
+- `BILLING.SUBSCRIPTION.CREATED` - New subscription created
+- `BILLING.SUBSCRIPTION.ACTIVATED` - Subscription activated
+- `BILLING.SUBSCRIPTION.PAYMENT.FAILED` - Payment failed
+- `BILLING.SUBSCRIPTION.RE-ACTIVATED` - Subscription reactivated
 
 ### Invoice Events  
-- 💰 `INVOICING.INVOICE.PAID` - Invoice paid
-- 📋 `INVOICING.INVOICE.CANCELLED` - Invoice cancelled
+- `INVOICING.INVOICE.PAID` - Invoice paid
+- `INVOICING.INVOICE.CANCELLED` - Invoice cancelled
 
 ### Complete Flow Simulation
 The `flow` command simulates a realistic subscription lifecycle:
@@ -67,7 +67,7 @@ The `flow` command simulates a realistic subscription lifecycle:
 3. **Invoice Paid** → First payment succeeds
 4. **Payment Failed** → Later payment fails
 
-## 🔍 **How It Works**
+## How It Works
 
 1. **Your server runs locally** on `http://localhost:3000`
 2. **Webhook simulator sends HTTP requests** directly to your local server
@@ -75,7 +75,7 @@ The `flow` command simulates a realistic subscription lifecycle:
 4. **Real PayPal webhook payloads** used for accurate simulation
 5. **Server processes webhooks** exactly as it would with real PayPal events
 
-## 🛠️ **Server Response Monitoring**
+## Server Response Monitoring
 
 ### Watch Server Logs
 Your server console will show detailed webhook processing:
@@ -83,7 +83,7 @@ Your server console will show detailed webhook processing:
 === PayPal Webhook Received ===
 Timestamp: 2025-09-04T00:12:35.204Z
 Processing event type: BILLING.SUBSCRIPTION.CREATED
-📝 Subscription Created:
+Subscription Created:
 Subscription ID: I-BW452GLLEP1G
 Status: APPROVAL_PENDING  
 Plan ID: P-5ML4271244454362WXNWU5NQ
@@ -95,7 +95,7 @@ curl http://localhost:3000/test
 # Response: {"message":"Server is working!","timestamp":"..."}
 ```
 
-## 🧪 **Webhook Payloads**
+## Webhook Payloads
 
 All webhook events use realistic PayPal data structures:
 - **Subscription IDs**: `I-BW452GLLEP1G`
@@ -104,16 +104,16 @@ All webhook events use realistic PayPal data structures:
 - **Customer Info**: test@example.com, John Doe
 - **Amounts**: $10.00 subscriptions, $25.00 invoices
 
-## ✅ **Benefits of Local Testing**
+## Benefits of Local Testing
 
-- ✅ **No external dependencies** - Works offline
-- ✅ **No security restrictions** - No need for tunnel services  
-- ✅ **Instant feedback** - Immediate webhook processing
-- ✅ **Repeatable tests** - Run same scenarios multiple times
-- ✅ **Debugging friendly** - Full control over timing and data
-- ✅ **Company compliant** - No unauthorized software needed
+- **No external dependencies** - Works offline
+- **No security restrictions** - No need for tunnel services  
+- **Instant feedback** - Immediate webhook processing
+- **Repeatable tests** - Run same scenarios multiple times
+- **Debugging friendly** - Full control over timing and data
+- **Company compliant** - No unauthorized software needed
 
-## 🔄 **Integration with Real PayPal**
+## Integration with Real PayPal
 
 When ready for production:
 1. Replace webhook simulator calls with real PayPal webhook configuration
@@ -121,7 +121,7 @@ When ready for production:
 3. Same event types and data structures are used
 4. Only the source of webhooks changes (PayPal → Local simulator)
 
-## 🐛 **Troubleshooting**
+## Troubleshooting
 
 ### Server Not Responding
 ```bash
@@ -148,4 +148,4 @@ npm install
 
 ---
 
-**🎯 You now have a complete PayPal webhook testing environment running entirely on your local machine!** 
+**You now have a complete PayPal webhook testing environment running entirely on your local machine!** 

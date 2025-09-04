@@ -1,12 +1,12 @@
-# 🧪 **PayPal UBB End-to-End Testing Checklist**
+# PayPal UBB End-to-End Testing Checklist
 
-## 🎯 **Goal: Test Complete Usage-based Billing Flow**
+## Goal: Test Complete Usage-based Billing Flow
 
 Your Render server is ready: `https://paypal-ubb-webhook.onrender.com/`
 
 ---
 
-## ✅ **Phase 1: PayPal Developer Dashboard Setup**
+## Phase 1: PayPal Developer Dashboard Setup
 
 ### **1.1 Configure Webhook URL**
 - [ ] Go to [developer.paypal.com](https://developer.paypal.com)
@@ -27,11 +27,11 @@ Your Render server is ready: `https://paypal-ubb-webhook.onrender.com/`
 - [ ] `INVOICING.INVOICE.PAID`
 - [ ] `INVOICING.INVOICE.CANCELLED`
 
-**⚠️ Important:** Disable all other events to avoid noise
+**Important:** Disable all other events to avoid noise
 
 ---
 
-## ✅ **Phase 2: Update Render Environment Variables**
+## Phase 2: Update Render Environment Variables
 
 ### **2.1 Add PayPal Credentials**
 In your Render dashboard → Environment Variables:
@@ -48,7 +48,7 @@ In your Render dashboard → Environment Variables:
 
 ---
 
-## ✅ **Phase 3: Create PayPal UBB Infrastructure**
+## Phase 3: Create PayPal UBB Infrastructure
 
 ### **3.1 Run Setup Script**
 ```bash
@@ -57,9 +57,9 @@ node setup-paypal-ubb.js
 ```
 
 **Expected Output:**
-- ✅ Product created with ID
-- ✅ Billing plan created with ID
-- ✅ Subscription created with ID and approval link
+- Product created with ID
+- Billing plan created with ID
+- Subscription created with ID and approval link
 
 ### **3.2 Approve Subscription**
 - [ ] Copy the approval link from step 3.1
@@ -78,8 +78,8 @@ node setup-paypal-ubb.js
 
 ### **4.2 Expected Webhook Events**
 After subscription approval, you should see:
-- [ ] `BILLING.SUBSCRIPTION.CREATED` ✅
-- [ ] `BILLING.SUBSCRIPTION.ACTIVATED` ✅
+- [ ] `BILLING.SUBSCRIPTION.CREATED`
+- [ ] `BILLING.SUBSCRIPTION.ACTIVATED`
 
 ### **4.3 Test Webhook Endpoint**
 ```bash
@@ -91,7 +91,7 @@ curl -k -X POST https://paypal-ubb-webhook.onrender.com/paypal/webhook \
 
 ---
 
-## ✅ **Phase 5: Simulate Usage Events**
+## Phase 5: Simulate Usage Events
 
 ### **5.1 Create Usage Metering**
 **Option A: PayPal Usage Metering API**
@@ -113,12 +113,12 @@ curl -k -X POST https://paypal-ubb-webhook.onrender.com/paypal/webhook \
 
 ---
 
-## ✅ **Phase 6: Monitor Billing & Invoices**
+## Phase 6: Monitor Billing & Invoices
 
 ### **6.1 Check PayPal Dashboard**
 - [ ] Go to PayPal Developer Dashboard
 - [ ] Check subscription status
-- [ ] Verify usage accumulation
+- [ ] Check usage accumulation
 - [ ] Review generated invoices
 
 ### **6.2 Monitor Webhook Events**
@@ -129,7 +129,7 @@ Expected events during billing cycle:
 
 ---
 
-## ✅ **Phase 7: Error Handling & Edge Cases**
+## Phase 7: Error Handling & Edge Cases
 
 ### **7.1 Test Payment Failures**
 - [ ] Simulate failed payment
@@ -143,7 +143,7 @@ Expected events during billing cycle:
 
 ---
 
-## ✅ **Phase 8: Production Readiness**
+## Phase 8: Production Readiness
 
 ### **8.1 Security Verification**
 - [ ] Webhook signature verification enabled
@@ -157,7 +157,7 @@ Expected events during billing cycle:
 
 ---
 
-## 🚨 **Troubleshooting Common Issues**
+## Troubleshooting Common Issues
 
 ### **Webhooks Not Received**
 - [ ] Check webhook URL is correct
@@ -177,23 +177,23 @@ Expected events during billing cycle:
 
 ---
 
-## 🎯 **Success Criteria**
+## Success Criteria
 
-**✅ Complete UBB Flow Working:**
+**Complete UBB Flow Working:**
 1. **Subscription Created** → Webhook received
 2. **Subscription Activated** → Webhook received  
 3. **Usage Accumulated** → Billing generated
 4. **Invoice Created** → Webhook received
 5. **Payment Processed** → Webhook received
 
-**✅ All Webhook Events Processed:**
+**All Webhook Events Processed:**
 - Server responds with HTTP 200
 - Events logged in Render dashboard
 - Business logic executed correctly
 
 ---
 
-## 🚀 **Next Steps After Testing**
+## Next Steps After Testing
 
 1. **Deploy to Production** (change environment to 'production')
 2. **Set up Monitoring** (logs, alerts, metrics)
@@ -203,4 +203,4 @@ Expected events during billing cycle:
 
 ---
 
-**🎯 Use this checklist to systematically test your PayPal UBB integration!** 
+**Use this checklist to systematically test your PayPal UBB integration!** 
