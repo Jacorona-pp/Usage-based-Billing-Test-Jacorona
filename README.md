@@ -1,6 +1,6 @@
-# PayPal Usage-Based Billing (UBB) Webhook Server
+# Usage-based-Billing-Test-Jacorona
 
-A Node.js Express server for handling PayPal Usage-Based Billing webhooks with local development support using ngrok.
+A Node.js Express server for handling PayPal Usage-Based Billing webhooks with local development support and webhook simulation.
 
 ## Setup Instructions
 
