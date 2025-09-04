@@ -8,7 +8,8 @@
     "dev": "nodemon server.js",
     "test-webhook": "node webhook-simulator.js",
     "test-flow": "node webhook-simulator.js flow",
-    "test-all": "node webhook-simulator.js all"
+    "test-all": "node webhook-simulator.js all",
+    "setup-ubb": "node setup-paypal-ubb.js"
   },
   "dependencies": {
     "@paypal/checkout-server-sdk": "^1.0.3",
