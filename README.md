@@ -220,7 +220,3 @@ npm run test-all       # Test all webhook types
 3. Make your changes
 4. Test thoroughly
 5. Submit a pull request
-
-## License
-
-ISC License - see package.json for details 
